@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Scottish Pet Center in Kirkuk, Iraq — pet supplies with Cash on Delivery, veterinary clinic appointments, and pet health profiles." />
+  <title>Scottish Pet Center | Pet Supplies & Veterinary Clinic in Kirkuk, Iraq</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            ink: {
+              800: '#1f2937',
+              900: '#111827',
+            },
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.8s ease-out forwards',
+            float: 'float 6s ease-in-out infinite',
+            'float-slow': 'float 9s ease-in-out infinite',
+            'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(28px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+              '50%': { transform: 'translateY(-18px) rotate(4deg)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0.55' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    .glass { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-ink-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-800">
+
+  <!-- ============ NAV ============ -->
+  <header class="fixed inset-x-0 top-0 z-50 glass bg-white/70 border-b border-slate-200/60">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main">
+      <div class="flex h-16 items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-600/30 transition-transform group-hover:scale-105">
+            <i data-lucide="paw-print" class="h-5 w-5"></i>
+          </span>
+          <span class="font-display text-lg font-extrabold leading-tight text-ink-900">
+            Scottish Pet Center
+            <span class="block text-[11px] font-sans font-medium text-slate-500">Kirkuk, Iraq</span>
+          </span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="index.html" class="text-brand-700 hover:text-brand-600 transition-colors" aria-current="page">Home</a>
+          <a href="support.html" class="hover:text-ink-900 transition-colors">Support</a>
+          <a href="privacy.html" class="hover:text-ink-900 transition-colors">Privacy Policy</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="tel:+9647754447129"
+             class="hidden sm:inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-100 transition-colors">
+            <i data-lucide="phone" class="h-4 w-4"></i>
+            <span class="hidden lg:inline">+964 775 444 7129</span>
+            <span class="lg:hidden">Call</span>
+          </a>
+          <a href="https://wa.me/9647754447129" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 hover:from-brand-500 hover:to-brand-600 transition-all hover:shadow-brand-500/40">
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden pt-16">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-slate-50 to-amber-50/60" aria-hidden="true"></div>
+    <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl" aria-hidden="true"></div>
+    <div class="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-amber-200/30 blur-3xl" aria-hidden="true"></div>
+
+    <!-- floating pet-friendly elements -->
+    <div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+      <i data-lucide="paw-print" class="absolute left-[8%] top-[24%] h-8 w-8 text-brand-500/40 animate-float"></i>
+      <i data-lucide="bone" class="absolute right-[12%] top-[20%] h-9 w-9 text-amber-500/50 animate-float-slow" style="animation-delay: .6s"></i>
+      <i data-lucide="heart" class="absolute left-[16%] bottom-[18%] h-7 w-7 text-rose-400/50 animate-float" style="animation-delay: 1.2s"></i>
+      <i data-lucide="stethoscope" class="absolute right-[20%] bottom-[26%] h-8 w-8 text-sky-500/40 animate-float-slow" style="animation-delay: .3s"></i>
+      <i data-lucide="shopping-bag" class="absolute right-[6%] bottom-[40%] h-7 w-7 text-brand-600/40 animate-float" style="animation-delay: 1.8s"></i>
+      <i data-lucide="fish" class="absolute left-[28%] top-[16%] h-6 w-6 text-teal-500/40 animate-float-slow" style="animation-delay: 2.2s"></i>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/70 px-4 py-1.5 text-sm font-semibold text-brand-700 shadow-sm animate-fade-up">
+          <i data-lucide="map-pin" class="h-4 w-4"></i>
+          Kirkuk, Iraq
+        </span>
+
+        <h1 class="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink-900 animate-fade-up" style="animation-delay: .1s">
+          Care for your pets,
+          <span class="bg-gradient-to-r from-brand-600 to-teal-500 bg-clip-text text-transparent">delivered with love</span>
+        </h1>
+
+        <p class="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed animate-fade-up" style="animation-delay: .2s">
+          Scottish Pet Center is your one-stop home for pet supplies, expert veterinary
+          appointments, and personalized health profiles — all right here in Kirkuk.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-up" style="animation-delay: .3s">
+          <a href="https://wa.me/9647754447129" target="_blank" rel="noopener"
+             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 px-7 py-3.5 text-base font-semibold text-white shadow-xl shadow-brand-600/30 hover:from-brand-500 hover:to-brand-600 hover:-translate-y-0.5 transition-all">
+            <i data-lucide="message-circle" class="h-5 w-5"></i>
+            Chat on WhatsApp
+          </a>
+          <a href="tel:+9647754447129"
+             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-base font-semibold text-ink-900 hover:border-brand-300 hover:bg-brand-50 hover:-translate-y-0.5 transition-all">
+            <i data-lucide="phone" class="h-5 w-5"></i>
+            Call +964 775 444 7129
+          </a>
+        </div>
+
+        <div class="mt-8 flex items-center justify-center gap-6 text-sm text-slate-500 animate-fade-up" style="animation-delay: .4s">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="h-4 w-4 text-brand-600"></i> Cash on Delivery</span>
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar-check" class="h-4 w-4 text-brand-600"></i> Easy Appointments</span>
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="file-heart" class="h-4 w-4 text-brand-600"></i> Health Profiles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <div class="mx-auto max-w-2xl text-center reveal">
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-900">Everything your pet needs</h2>
+      <p class="mt-4 text-lg text-slate-600">Three pillars of care, built around you and your best friend.</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <!-- Feature 1 -->
+      <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 to-teal-500" aria-hidden="true"></span>
+        <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-700 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+          <i data-lucide="shopping-bag" class="h-7 w-7"></i>
+        </span>
+        <h3 class="mt-6 font-display text-xl font-bold text-ink-900">Pet Supplies Store</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed">Shop food, toys, and essentials with flexible <strong class="text-ink-900">Cash on Delivery</strong> — pay only when your order arrives at your door.</p>
+      </article>
+
+      <!-- Feature 2 -->
+      <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal" style="transition-delay: .1s">
+        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 to-sky-500" aria-hidden="true"></span>
+        <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+          <i data-lucide="stethoscope" class="h-7 w-7"></i>
+        </span>
+        <h3 class="mt-6 font-display text-xl font-bold text-ink-900">Veterinary Appointments</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed">Book, reschedule, or cancel in-clinic appointments in just a few taps — no phone queues, no hassle.</p>
+      </article>
+
+      <!-- Feature 3 -->
+      <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal" style="transition-delay: .2s">
+        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 to-rose-400" aria-hidden="true"></span>
+        <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+          <i data-lucide="file-heart" class="h-7 w-7"></i>
+        </span>
+        <h3 class="mt-6 font-display text-xl font-bold text-ink-900">Pet Health Profiles</h3>
+        <p class="mt-3 text-slate-600 leading-relaxed">Keep vaccination records, weight history, and photos in one safe place for every member of your furry family.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 to-brand-900 px-8 py-14 sm:px-14 text-center shadow-2xl reveal">
+      <div class="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
+      <div class="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-teal-400/20 blur-2xl" aria-hidden="true"></div>
+      <div class="relative">
+        <i data-lucide="paw-print" class="mx-auto h-10 w-10 text-white/80 animate-pulse-soft"></i>
+        <h2 class="mt-5 font-display text-3xl sm:text-4xl font-extrabold text-white">Ready to spoil your pet?</h2>
+        <p class="mt-4 text-lg text-brand-50/90">Reach out today and let us take care of the rest.</p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="https://wa.me/9647754447129" target="_blank" rel="noopener"
+             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-brand-800 hover:bg-brand-50 hover:-translate-y-0.5 transition-all">
+            <i data-lucide="message-circle" class="h-5 w-5"></i>
+            WhatsApp Us
+          </a>
+          <a href="support.html"
+             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-base font-semibold text-white hover:bg-white/10 transition-colors">
+            <i data-lucide="life-buoy" class="h-5 w-5"></i>
+            Visit Support
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-600/30">
+            <i data-lucide="paw-print" class="h-5 w-5"></i>
+          </span>
+          <span class="font-display font-extrabold text-ink-900">Scottish Pet Center</span>
+        </a>
+
+        <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-600" aria-label="Footer">
+          <a href="index.html" class="hover:text-brand-700 transition-colors">Home</a>
+          <a href="support.html" class="hover:text-brand-700 transition-colors">Support</a>
+          <a href="privacy.html" class="hover:text-brand-700 transition-colors">Privacy Policy</a>
+          <a href="https://wa.me/9647754447129" target="_blank" rel="noopener" class="hover:text-brand-700 transition-colors">WhatsApp</a>
+        </nav>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center gap-3 border-t border-slate-100 pt-8 text-center">
+        <p class="text-sm text-slate-500">
+          Crafted with <i data-lucide="heart" class="inline h-4 w-4 text-rose-500 -mt-0.5"></i> passion by
+          <a href="mailto:studiolincolns@gmail.com" class="font-semibold text-brand-700 hover:text-brand-600 transition-colors">LincolnsTech</a>
+        </p>
+        <p class="text-xs text-slate-400">© <span id="year"></span> Scottish Pet Center · Kirkuk, Iraq</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
