@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Privacy Policy for Scottish Pet Center — how we collect, use, and protect your personal data." />
+  <meta name="theme-color" content="#0B0F17" />
   <title>Privacy Policy | Scottish Pet Center</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -18,29 +19,24 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Outfit', 'sans-serif'],
           },
           colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-            },
-            ink: { 800: '#1f2937', 900: '#111827' },
+            midnight: { 950: '#070A10', 900: '#0B0F17', 800: '#0E1420', 700: '#141B2B' },
           },
           animation: {
-            'fade-up': 'fadeUp 0.8s ease-out forwards',
+            'fade-up': 'fadeUp 0.9s cubic-bezier(.22,.61,.36,1) forwards',
+            'breathe': 'breathe 5s ease-in-out infinite',
           },
           keyframes: {
             fadeUp: {
-              '0%': { opacity: '0', transform: 'translateY(28px)' },
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
               '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            breathe: {
+              '0%, 100%': { transform: 'scale(1)', filter: 'drop-shadow(0 0 18px rgba(16,185,129,.35))' },
+              '50%': { transform: 'scale(1.05)', filter: 'drop-shadow(0 0 40px rgba(16,185,129,.65))' },
             },
           },
         },
@@ -49,40 +45,81 @@
   </script>
 
   <style>
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+    :root { --glow-emerald: rgba(16,185,129,.55); }
+    html { scroll-behavior: smooth; }
+    body { background: #0B0F17; }
+    .mesh { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+    .mesh::before, .mesh::after {
+      content: ""; position: absolute; border-radius: 9999px; filter: blur(120px); opacity: .5;
+    }
+    .mesh::before { width: 55vw; height: 55vw; left: -12vw; top: -18vw; background: radial-gradient(circle, rgba(16,185,129,.32), transparent 65%); animation: meshDrift 18s ease-in-out infinite alternate; }
+    .mesh::after { width: 50vw; height: 50vw; right: -14vw; top: 8vw; background: radial-gradient(circle, rgba(99,102,241,.28), transparent 65%); animation: meshDrift 22s ease-in-out infinite alternate-reverse; }
+    @keyframes meshDrift { from { transform: translate(0,0) scale(1); } to { transform: translate(4vw, 3vw) scale(1.15); } }
+
+    .glass { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .glass-card { position: relative; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 1.5rem; transition: transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s, border-color .5s; }
+    .glass-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(16,185,129,.6), rgba(99,102,241,.5), rgba(245,158,11,.4)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .5s; pointer-events: none; }
+    .glass-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px -20px rgba(16,185,129,.28), 0 8px 30px -12px rgba(99,102,241,.28); border-color: rgba(255,255,255,.16); }
+    .glass-card:hover::before { opacity: 1; }
+
+    .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1); }
     .reveal.revealed { opacity: 1; transform: translateY(0); }
-    .glass { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+    .particle { position: fixed; bottom: -4vh; border-radius: 9999px; z-index: -1; pointer-events: none; animation: rise linear infinite; }
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      12% { opacity: var(--o, .5); }
+      85% { opacity: var(--o, .5); }
+      100% { transform: translateY(-108vh) translateX(var(--dx, 30px)) scale(.4); opacity: 0; }
+    }
+
+    .fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; display: flex; flex-direction: column; gap: .75rem; align-items: flex-end; }
+    .fab-ring { position: relative; }
+    .fab-ring::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; box-shadow: 0 0 0 0 rgba(16,185,129,.55); animation: ping 2.2s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.55); } 70%, 100% { box-shadow: 0 0 0 16px rgba(16,185,129,0); } }
+
+    .badge-glow { position: relative; }
+    .badge-glow::after { content: ""; position: absolute; inset: -6px; border-radius: 9999px; background: linear-gradient(135deg, rgba(16,185,129,.5), rgba(99,102,241,.5)); filter: blur(14px); z-index: -1; opacity: .5; animation: breathe 5s ease-in-out infinite; }
+
+    .zero-tracking { position: relative; }
+    .zero-tracking::after { content: ""; position: absolute; inset: -8px; border-radius: 1.5rem; background: linear-gradient(135deg, rgba(16,185,129,.4), rgba(99,102,241,.35)); filter: blur(18px); z-index: -1; opacity: .6; animation: breathe 5s ease-in-out infinite; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
+      .particle { display: none; }
     }
   </style>
 </head>
 
-<body class="bg-slate-50 text-ink-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-800">
+<body class="bg-midnight-900 text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-emerald-400/30 selection:text-white">
+
+  <div class="mesh" aria-hidden="true"></div>
+  <div id="particles" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
-  <header class="fixed inset-x-0 top-0 z-50 glass bg-white/70 border-b border-slate-200/60">
+  <header class="fixed inset-x-0 top-0 z-50 glass border-b border-white/5">
     <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main">
       <div class="flex h-16 items-center justify-between gap-4">
-        <a href="index.html" class="flex items-center gap-2.5 group">
-          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-600/30 transition-transform group-hover:scale-105">
-            <i data-lucide="paw-print" class="h-5 w-5"></i>
+        <a href="index.html" class="flex items-center gap-3 group">
+          <span class="relative grid h-10 w-10 place-items-center">
+            <span class="absolute inset-0 rounded-2xl bg-emerald-500/40 blur-lg opacity-60 group-hover:opacity-90 transition-opacity" aria-hidden="true"></span>
+            <img src="assets/logo.png" alt="Scottish Pet Center logo" class="relative h-10 w-10 rounded-2xl object-cover animate-breathe" />
           </span>
-          <span class="font-display font-extrabold leading-tight text-ink-900">
+          <span class="font-display text-lg font-bold leading-tight text-white">
             Scottish Pet Center
-            <span class="block text-[11px] font-sans font-medium text-slate-500">Kirkuk, Iraq</span>
+            <span class="block text-[11px] font-sans font-medium tracking-wide text-slate-400">Kirkuk, Iraq</span>
           </span>
         </a>
 
-        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-          <a href="index.html" class="hover:text-ink-900 transition-colors">Home</a>
-          <a href="support.html" class="hover:text-ink-900 transition-colors">Support</a>
-          <a href="privacy.html" class="text-brand-700 hover:text-brand-600 transition-colors" aria-current="page">Privacy Policy</a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="support.html" class="hover:text-white transition-colors">Support</a>
+          <a href="privacy.html" class="text-emerald-300 hover:text-white transition-colors" aria-current="page">Privacy Policy</a>
         </div>
 
         <a href="https://wa.me/9647754447129" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 hover:from-brand-500 hover:to-brand-600 transition-all">
+           class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-500/30 hover:from-emerald-400 hover:to-emerald-500 hover:shadow-emerald-500/50 transition-all">
           <i data-lucide="message-circle" class="h-4 w-4"></i>
           <span>WhatsApp</span>
         </a>
@@ -92,16 +129,14 @@
 
   <!-- ============ PAGE HEADER ============ -->
   <section class="relative overflow-hidden pt-16">
-    <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-slate-50 to-slate-50" aria-hidden="true"></div>
-    <div class="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-brand-200/40 blur-3xl" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-16 pb-12 sm:pt-20 text-center">
-      <span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/70 px-4 py-1.5 text-sm font-semibold text-brand-700 shadow-sm animate-fade-up">
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-12 text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-sm font-semibold text-emerald-300 animate-fade-up">
         <i data-lucide="shield-check" class="h-4 w-4"></i>
         Privacy Policy
       </span>
-      <h1 class="mt-6 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-ink-900 animate-fade-up" style="animation-delay: .1s">Your privacy, our priority</h1>
-      <p class="mt-5 text-lg text-slate-600 animate-fade-up" style="animation-delay: .2s">
-        Effective Date: <strong class="text-ink-900">2025</strong> · Last Updated: <strong class="text-ink-900">2025</strong>
+      <h1 class="mt-6 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white animate-fade-up" style="animation-delay: .1s">Your privacy, our priority</h1>
+      <p class="mt-5 text-lg text-slate-400 animate-fade-up" style="animation-delay: .2s">
+        Effective Date: <strong class="text-white">2025</strong> · Last Updated: <strong class="text-white">2025</strong>
       </p>
     </div>
   </section>
@@ -110,156 +145,151 @@
   <main class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-20">
     <div class="space-y-8">
 
-      <!-- Intro -->
-      <section class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm reveal">
-        <h2 class="font-display text-2xl font-bold text-ink-900">Introduction</h2>
-        <p class="mt-4 text-slate-600 leading-relaxed">
+      <section class="glass-card p-8 reveal">
+        <h2 class="font-display text-2xl font-bold text-white">Introduction</h2>
+        <p class="mt-4 text-slate-400 leading-relaxed">
           Scottish Pet Center ("we", "us", or "our"), operated by LincolnsTech and based in Kirkuk, Iraq,
           is committed to protecting your privacy. This policy explains what data we collect, why we collect it,
           and how you can control it. It is designed to comply with the
-          <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener" class="font-semibold text-brand-700 hover:text-brand-600">Apple App Store Review Guidelines</a>
-          (Guideline 5.1.1) and reflects the disclosures in our <code class="rounded bg-slate-100 px-1.5 py-0.5 text-sm font-mono text-ink-800">PrivacyInfo.xcprivacy</code> manifest.
+          <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener" class="font-semibold text-emerald-300 hover:text-emerald-200">Apple App Store Review Guidelines</a>
+          (Guideline 5.1.1) and reflects the disclosures in our <code class="rounded bg-white/10 px-1.5 py-0.5 text-sm font-mono text-slate-200">PrivacyInfo.xcprivacy</code> manifest.
         </p>
       </section>
 
-      <!-- Data Collected -->
-      <section class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm reveal">
-        <h2 class="font-display text-2xl font-bold text-ink-900">Data We Collect</h2>
-        <ul class="mt-4 space-y-3 text-slate-600 leading-relaxed">
-          <li class="flex gap-3"><i data-lucide="user" class="h-5 w-5 mt-0.5 shrink-0 text-brand-600"></i><span><strong class="text-ink-900">Name</strong> — to identify your account and personalize your experience.</span></li>
-          <li class="flex gap-3"><i data-lucide="phone" class="h-5 w-5 mt-0.5 shrink-0 text-brand-600"></i><span><strong class="text-ink-900">Phone Number</strong> — for authentication and local delivery coordination (COD).</span></li>
-          <li class="flex gap-3"><i data-lucide="mail" class="h-5 w-5 mt-0.5 shrink-0 text-brand-600"></i><span><strong class="text-ink-900">Email Address</strong> — for authentication, order confirmations, and support.</span></li>
-          <li class="flex gap-3"><i data-lucide="paw-print" class="h-5 w-5 mt-0.5 shrink-0 text-brand-600"></i><span><strong class="text-ink-900">Pet Details & Photos</strong> — such as name, breed, age, vaccination history, and images you upload to build health profiles.</span></li>
+      <section class="glass-card p-8 reveal">
+        <h2 class="font-display text-2xl font-bold text-white">Data We Collect</h2>
+        <ul class="mt-4 space-y-3 text-slate-400 leading-relaxed">
+          <li class="flex gap-3"><i data-lucide="user" class="h-5 w-5 mt-0.5 shrink-0 text-emerald-400"></i><span><strong class="text-white">Name</strong> — to identify your account and personalize your experience.</span></li>
+          <li class="flex gap-3"><i data-lucide="phone" class="h-5 w-5 mt-0.5 shrink-0 text-emerald-400"></i><span><strong class="text-white">Phone Number</strong> — for authentication and local delivery coordination (COD).</span></li>
+          <li class="flex gap-3"><i data-lucide="mail" class="h-5 w-5 mt-0.5 shrink-0 text-emerald-400"></i><span><strong class="text-white">Email Address</strong> — for authentication, order confirmations, and support.</span></li>
+          <li class="flex gap-3"><i data-lucide="paw-print" class="h-5 w-5 mt-0.5 shrink-0 text-emerald-400"></i><span><strong class="text-white">Pet Details & Photos</strong> — such as name, breed, age, vaccination history, and images you upload to build health profiles.</span></li>
         </ul>
       </section>
 
-      <!-- Use of Data -->
-      <section class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm reveal">
-        <h2 class="font-display text-2xl font-bold text-ink-900">How We Use Your Data</h2>
-        <p class="mt-4 text-slate-600 leading-relaxed">
-          We use the data described above solely to deliver our services, including:
-        </p>
-        <ul class="mt-3 space-y-2 text-slate-600 leading-relaxed list-disc pl-6">
-          <li>Processing your <strong class="text-ink-900">pet supply orders</strong> and coordinating Cash on Delivery.</li>
-          <li>Scheduling and managing <strong class="text-ink-900">physical veterinary clinic appointments</strong>.</li>
-          <li>Maintaining secure <strong class="text-ink-900">pet health profiles</strong>.</li>
+      <section class="glass-card p-8 reveal">
+        <h2 class="font-display text-2xl font-bold text-white">How We Use Your Data</h2>
+        <p class="mt-4 text-slate-400 leading-relaxed">We use the data described above solely to deliver our services, including:</p>
+        <ul class="mt-3 space-y-2 text-slate-400 leading-relaxed list-disc pl-6">
+          <li>Processing your <strong class="text-white">pet supply orders</strong> and coordinating Cash on Delivery.</li>
+          <li>Scheduling and managing <strong class="text-white">physical veterinary clinic appointments</strong>.</li>
+          <li>Maintaining secure <strong class="text-white">pet health profiles</strong>.</li>
           <li>Providing customer support and responding to your requests.</li>
         </ul>
       </section>
 
-      <!-- No selling / tracking -->
-      <section class="rounded-3xl border-2 border-brand-200 bg-brand-50/60 p-8 shadow-sm reveal">
-        <h2 class="font-display text-2xl font-bold text-ink-900 flex items-center gap-2">
-          <i data-lucide="lock" class="h-6 w-6 text-brand-700"></i>
+      <section class="zero-tracking glass-card border-2 border-emerald-400/30 bg-emerald-400/5 p-8 reveal">
+        <h2 class="font-display text-2xl font-bold text-white flex items-center gap-2">
+          <i data-lucide="lock" class="h-6 w-6 text-emerald-400"></i>
           No Cross-App Tracking & No Data Selling
         </h2>
-        <p class="mt-4 text-slate-600 leading-relaxed">
-          <strong class="text-ink-900">We do NOT sell your personal data.</strong> We do <strong class="text-ink-900">NOT</strong> track you
+        <p class="mt-4 text-slate-300 leading-relaxed">
+          <strong class="text-white">We do NOT sell your personal data.</strong> We do <strong class="text-white">NOT</strong> track you
           across third-party apps or websites, and we do not share your information for advertising or marketing purposes.
           Your data is used only to provide the services you request from us.
         </p>
       </section>
 
-      <!-- Analytics & Diagnostics -->
-      <section class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm reveal">
-        <h2 class="font-display text-2xl font-bold text-ink-900">Analytics & Diagnostics</h2>
-        <p class="mt-4 text-slate-600 leading-relaxed">
-          To keep the app stable and reliable, we use <strong class="text-ink-900">Firebase Crashlytics</strong> to collect
-          crash and diagnostic reports. This data is used <strong class="text-ink-900">solely for stability and bug fixes</strong>
+      <section class="glass-card p-8 reveal">
+        <h2 class="font-display text-2xl font-bold text-white">Analytics & Diagnostics</h2>
+        <p class="mt-4 text-slate-400 leading-relaxed">
+          To keep the app stable and reliable, we use <strong class="text-white">Firebase Crashlytics</strong> to collect
+          crash and diagnostic reports. This data is used <strong class="text-white">solely for stability and bug fixes</strong>
           and does not contain information used to identify or track you across apps.
         </p>
       </section>
 
-      <!-- Data Retention & Security -->
-      <section class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm reveal">
-        <h2 class="font-display text-2xl font-bold text-ink-900">Data Retention & Security</h2>
-        <p class="mt-4 text-slate-600 leading-relaxed">
+      <section class="glass-card p-8 reveal">
+        <h2 class="font-display text-2xl font-bold text-white">Data Retention & Security</h2>
+        <p class="mt-4 text-slate-400 leading-relaxed">
           We retain your personal data only as long as necessary to provide our services or as required by law.
           We apply reasonable technical and organizational safeguards to protect your information from unauthorized
           access, disclosure, or loss.
         </p>
       </section>
 
-      <!-- Account & Data Deletion -->
-      <section class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm reveal">
-        <h2 class="font-display text-2xl font-bold text-ink-900">Account & Data Deletion</h2>
-        <p class="mt-4 text-slate-600 leading-relaxed">You can delete your account and associated data at any time. Follow these steps:</p>
-        <ol class="mt-4 space-y-3 text-slate-600 leading-relaxed">
+      <section class="glass-card p-8 reveal">
+        <h2 class="font-display text-2xl font-bold text-white">Account & Data Deletion</h2>
+        <p class="mt-4 text-slate-400 leading-relaxed">You can delete your account and associated data at any time. Follow these steps:</p>
+        <ol class="mt-4 space-y-3 text-slate-400 leading-relaxed">
           <li class="flex gap-4">
-            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">1</span>
-            <span>Open the <strong class="text-ink-900">Scottish Pet Center</strong> app on your device.</span>
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald-500 text-sm font-bold text-white">1</span>
+            <span>Open the <strong class="text-white">Scottish Pet Center</strong> app on your device.</span>
           </li>
           <li class="flex gap-4">
-            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">2</span>
-            <span>Go to <strong class="text-ink-900">Settings</strong> → <strong class="text-ink-900">Delete Account</strong>.</span>
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald-500 text-sm font-bold text-white">2</span>
+            <span>Go to <strong class="text-white">Settings</strong> → <strong class="text-white">Delete Account</strong>.</span>
           </li>
           <li class="flex gap-4">
-            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">3</span>
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald-500 text-sm font-bold text-white">3</span>
             <span>Confirm deletion. Your profile, pet records, and order history will be permanently removed.</span>
           </li>
         </ol>
-        <p class="mt-4 text-slate-600 leading-relaxed">
+        <p class="mt-4 text-slate-400 leading-relaxed">
           Prefer email? Send your deletion request to
-          <a href="mailto:studiolincolns@gmail.com" class="font-semibold text-brand-700 hover:text-brand-600">studiolincolns@gmail.com</a>
+          <a href="mailto:studiolincolns@gmail.com" class="font-semibold text-emerald-300 hover:text-emerald-200">studiolincolns@gmail.com</a>
           and we will process it promptly and confirm once complete.
         </p>
       </section>
 
-      <!-- Contact -->
-      <section class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm reveal">
-        <h2 class="font-display text-2xl font-bold text-ink-900">Contact & Data Controller</h2>
-        <p class="mt-4 text-slate-600 leading-relaxed">
-          The data controller for this app is:
-        </p>
-        <div class="mt-4 rounded-2xl bg-slate-50 p-5 space-y-2 text-slate-700">
-          <p class="flex items-center gap-2.5"><i data-lucide="building-2" class="h-5 w-5 text-brand-600"></i><strong class="text-ink-900">LincolnsTech / Scottish Pet Center</strong></p>
-          <p class="flex items-center gap-2.5"><i data-lucide="map-pin" class="h-5 w-5 text-brand-600"></i>Kirkuk, Iraq</p>
-          <p class="flex items-center gap-2.5"><i data-lucide="mail" class="h-5 w-5 text-brand-600"></i><a href="mailto:studiolincolns@gmail.com" class="font-semibold text-brand-700 hover:text-brand-600">studiolincolns@gmail.com</a></p>
-          <p class="flex items-center gap-2.5"><i data-lucide="phone" class="h-5 w-5 text-brand-600"></i>+964 775 444 7129</p>
+      <section class="glass-card p-8 reveal">
+        <h2 class="font-display text-2xl font-bold text-white">Contact & Data Controller</h2>
+        <p class="mt-4 text-slate-400 leading-relaxed">The data controller for this app is:</p>
+        <div class="mt-4 rounded-2xl bg-white/5 p-5 space-y-2 text-slate-300">
+          <p class="flex items-center gap-2.5"><i data-lucide="building-2" class="h-5 w-5 text-emerald-400"></i><strong class="text-white">LincolnsTech / Scottish Pet Center</strong></p>
+          <p class="flex items-center gap-2.5"><i data-lucide="map-pin" class="h-5 w-5 text-emerald-400"></i>Kirkuk, Iraq</p>
+          <p class="flex items-center gap-2.5"><i data-lucide="mail" class="h-5 w-5 text-emerald-400"></i><a href="mailto:studiolincolns@gmail.com" class="font-semibold text-emerald-300 hover:text-emerald-200">studiolincolns@gmail.com</a></p>
+          <p class="flex items-center gap-2.5"><i data-lucide="phone" class="h-5 w-5 text-emerald-400"></i>+964 775 444 7129</p>
         </div>
       </section>
 
-      <!-- Changes -->
-      <section class="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm reveal">
-        <h2 class="font-display text-2xl font-bold text-ink-900">Changes to This Policy</h2>
-        <p class="mt-4 text-slate-600 leading-relaxed">
+      <section class="glass-card p-8 reveal">
+        <h2 class="font-display text-2xl font-bold text-white">Changes to This Policy</h2>
+        <p class="mt-4 text-slate-400 leading-relaxed">
           We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an
           updated effective date. We encourage you to review this policy periodically.
         </p>
       </section>
 
-      <div class="rounded-2xl border border-brand-200 bg-brand-50 p-6 text-center reveal">
-        <p class="text-slate-700">Questions about your privacy? <a href="mailto:studiolincolns@gmail.com" class="font-semibold text-brand-700 hover:text-brand-600">Contact us</a> or visit our <a href="support.html" class="font-semibold text-brand-700 hover:text-brand-600">Support Center</a>.</p>
+      <div class="rounded-2xl border border-emerald-400/20 bg-emerald-400/5 p-6 text-center reveal">
+        <p class="text-slate-300">Questions about your privacy? <a href="mailto:studiolincolns@gmail.com" class="font-semibold text-emerald-300 hover:text-emerald-200">Contact us</a> or visit our <a href="support.html" class="font-semibold text-emerald-300 hover:text-emerald-200">Support Center</a>.</p>
       </div>
 
     </div>
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="border-t border-slate-200 bg-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+  <footer class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
       <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-        <a href="index.html" class="flex items-center gap-2.5">
-          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-600/30">
-            <i data-lucide="paw-print" class="h-5 w-5"></i>
-          </span>
-          <span class="font-display font-extrabold text-ink-900">Scottish Pet Center</span>
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="assets/logo.png" alt="Scottish Pet Center logo" class="h-10 w-10 rounded-xl object-cover" />
+          <span class="font-display font-bold text-white">Scottish Pet Center</span>
         </a>
-        <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-600" aria-label="Footer">
-          <a href="index.html" class="hover:text-brand-700 transition-colors">Home</a>
-          <a href="support.html" class="hover:text-brand-700 transition-colors">Support</a>
-          <a href="privacy.html" class="hover:text-brand-700 transition-colors">Privacy Policy</a>
+        <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-400" aria-label="Footer">
+          <a href="index.html" class="hover:text-emerald-300 transition-colors">Home</a>
+          <a href="support.html" class="hover:text-emerald-300 transition-colors">Support</a>
+          <a href="privacy.html" class="hover:text-emerald-300 transition-colors">Privacy Policy</a>
         </nav>
       </div>
-      <div class="mt-10 flex flex-col items-center gap-3 border-t border-slate-100 pt-8 text-center">
-        <p class="text-sm text-slate-500">
-          Crafted with <i data-lucide="heart" class="inline h-4 w-4 text-rose-500 -mt-0.5"></i> passion by
-          <a href="mailto:studiolincolns@gmail.com" class="font-semibold text-brand-700 hover:text-brand-600 transition-colors">LincolnsTech</a>
-        </p>
-        <p class="text-xs text-slate-400">© <span id="year"></span> Scottish Pet Center · Kirkuk, Iraq</p>
+      <div class="mt-12 flex flex-col items-center gap-4 border-t border-white/5 pt-10 text-center">
+        <a href="mailto:studiolincolns@gmail.com" class="badge-glow inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
+          <i data-lucide="sparkles" class="h-4 w-4 text-emerald-300"></i>
+          Crafted with passion by LincolnsTech
+        </a>
+        <p class="text-xs text-slate-500">© <span id="year"></span> Scottish Pet Center · Kirkuk, Iraq</p>
       </div>
     </div>
   </footer>
+
+  <!-- ============ FLOATING ACTION ============ -->
+  <div class="fab">
+    <a href="tel:+9647754447129" class="fab-ring inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/10 border border-white/15 text-white backdrop-blur-xl hover:bg-white/20 transition-colors" aria-label="Call +964 775 444 7129">
+      <i data-lucide="phone" class="h-5 w-5"></i>
+    </a>
+    <a href="https://wa.me/9647754447129" target="_blank" rel="noopener" class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-xl shadow-emerald-500/40 hover:scale-105 transition-transform" aria-label="Chat on WhatsApp">
+      <i data-lucide="message-circle" class="h-6 w-6"></i>
+    </a>
+  </div>
 
   <script>
     lucide.createIcons();
@@ -274,6 +304,23 @@
       });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const particles = document.getElementById('particles');
+    const colors = ['rgba(16,185,129,', 'rgba(99,102,241,', 'rgba(245,158,11,', 'rgba(148,163,184,'];
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('span');
+      const size = 3 + Math.random() * 6;
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)] + (0.25 + Math.random() * 0.4) + ')';
+      p.style.setProperty('--o', 0.25 + Math.random() * 0.5);
+      p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      p.style.animationDuration = 12 + Math.random() * 20 + 's';
+      p.style.animationDelay = Math.random() * 12 + 's';
+      particles.appendChild(p);
+    }
   </script>
 </body>
 </html>

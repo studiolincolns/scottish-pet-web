@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Scottish Pet Center in Kirkuk, Iraq — pet supplies with Cash on Delivery, veterinary clinic appointments, and pet health profiles." />
-  <title>Scottish Pet Center | Pet Supplies & Veterinary Clinic in Kirkuk, Iraq</title>
+  <meta name="description" content="Scottish Pet Center — Kirkuk's premier pet hub. Pet supplies with Cash on Delivery, veterinary clinic booking, and digital pet IDs." />
+  <meta name="theme-color" content="#0B0F17" />
+  <title>Scottish Pet Center | Kirkuk's Premier Pet Hub</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -18,43 +19,31 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Outfit', 'sans-serif'],
           },
           colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-            },
-            ink: {
-              800: '#1f2937',
-              900: '#111827',
-            },
+            midnight: { 950: '#070A10', 900: '#0B0F17', 800: '#0E1420', 700: '#141B2B' },
           },
           animation: {
-            'fade-up': 'fadeUp 0.8s ease-out forwards',
-            float: 'float 6s ease-in-out infinite',
-            'float-slow': 'float 9s ease-in-out infinite',
-            'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.9s cubic-bezier(.22,.61,.36,1) forwards',
+            float: 'float 7s ease-in-out infinite',
+            'float-slow': 'float 11s ease-in-out infinite',
+            'breathe': 'breathe 5s ease-in-out infinite',
+            'spin-slow': 'spin 24s linear infinite',
           },
           keyframes: {
             fadeUp: {
-              '0%': { opacity: '0', transform: 'translateY(28px)' },
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
               '100%': { opacity: '1', transform: 'translateY(0)' },
             },
             float: {
               '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
-              '50%': { transform: 'translateY(-18px) rotate(4deg)' },
+              '50%': { transform: 'translateY(-22px) rotate(5deg)' },
             },
-            pulseSoft: {
-              '0%, 100%': { opacity: '1' },
-              '50%': { opacity: '0.55' },
+            breathe: {
+              '0%, 100%': { transform: 'scale(1)', filter: 'drop-shadow(0 0 18px rgba(16,185,129,.35))' },
+              '50%': { transform: 'scale(1.05)', filter: 'drop-shadow(0 0 40px rgba(16,185,129,.65))' },
             },
           },
         },
@@ -63,47 +52,90 @@
   </script>
 
   <style>
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+    :root { --glow-emerald: rgba(16,185,129,.55); --glow-indigo: rgba(99,102,241,.45); --glow-amber: rgba(245,158,11,.45); }
+    html { scroll-behavior: smooth; }
+    body { background: #0B0F17; }
+    .mesh { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+    .mesh::before, .mesh::after {
+      content: ""; position: absolute; border-radius: 9999px; filter: blur(120px); opacity: .5;
+    }
+    .mesh::before { width: 55vw; height: 55vw; left: -12vw; top: -18vw; background: radial-gradient(circle, rgba(16,185,129,.32), transparent 65%); animation: meshDrift 18s ease-in-out infinite alternate; }
+    .mesh::after { width: 50vw; height: 50vw; right: -14vw; top: 8vw; background: radial-gradient(circle, rgba(99,102,241,.28), transparent 65%); animation: meshDrift 22s ease-in-out infinite alternate-reverse; }
+    @keyframes meshDrift { from { transform: translate(0,0) scale(1); } to { transform: translate(4vw, 3vw) scale(1.15); } }
+    .mesh-spot { position: fixed; z-index: -2; border-radius: 9999px; filter: blur(100px); opacity: .35; pointer-events: none; }
+    .mesh-spot.amber { width: 40vw; height: 40vw; left: 30vw; bottom: -20vw; background: radial-gradient(circle, rgba(245,158,11,.22), transparent 65%); animation: meshDrift 26s ease-in-out infinite alternate; }
+
+    .glass { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .glass-card { position: relative; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 1.5rem; transition: transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s, border-color .5s; transform-style: preserve-3d; will-change: transform; }
+    .glass-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(16,185,129,.6), rgba(99,102,241,.5), rgba(245,158,11,.4)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .5s; pointer-events: none; }
+    .glass-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px -20px rgba(16,185,129,.28), 0 8px 30px -12px rgba(99,102,241,.28); border-color: rgba(255,255,255,.16); }
+    .glass-card:hover::before { opacity: 1; }
+
+    .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1); }
     .reveal.revealed { opacity: 1; transform: translateY(0); }
-    .glass { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+    .particle { position: fixed; bottom: -4vh; border-radius: 9999px; z-index: -1; pointer-events: none; animation: rise linear infinite; }
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      12% { opacity: var(--o, .5); }
+      85% { opacity: var(--o, .5); }
+      100% { transform: translateY(-108vh) translateX(var(--dx, 30px)) scale(.4); opacity: 0; }
+    }
+
+    .fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; display: flex; flex-direction: column; gap: .75rem; align-items: flex-end; }
+    .fab-ring { position: relative; }
+    .fab-ring::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; box-shadow: 0 0 0 0 rgba(16,185,129,.55); animation: ping 2.2s cubic-bezier(0,0,.2,1) infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.55); } 70%, 100% { box-shadow: 0 0 0 16px rgba(16,185,129,0); } }
+    .status-dot { width: 8px; height: 8px; border-radius: 9999px; background: #34d399; animation: pulseDot 2s ease-in-out infinite; }
+    @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); } 50% { box-shadow: 0 0 0 5px rgba(52,211,153,0); } }
+
+    .badge-glow { position: relative; }
+    .badge-glow::after { content: ""; position: absolute; inset: -6px; border-radius: 9999px; background: linear-gradient(135deg, rgba(16,185,129,.5), rgba(99,102,241,.5)); filter: blur(14px); z-index: -1; opacity: .5; animation: breathe 5s ease-in-out infinite; }
+
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .4s cubic-bezier(.22,.61,.36,1), opacity .35s ease; opacity: 0; }
+    .faq-item.open .faq-answer { max-height: 700px; opacity: 1; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform .35s ease; }
+
+    .text-gradient { background: linear-gradient(120deg, #34d399, #a5b4fc, #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
+      .particle { display: none; }
     }
   </style>
 </head>
 
-<body class="bg-slate-50 text-ink-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-800">
+<body class="bg-midnight-900 text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-emerald-400/30 selection:text-white">
+
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="mesh-spot amber" aria-hidden="true"></div>
+  <div id="particles" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
-  <header class="fixed inset-x-0 top-0 z-50 glass bg-white/70 border-b border-slate-200/60">
+  <header class="fixed inset-x-0 top-0 z-50 glass border-b border-white/5">
     <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main">
       <div class="flex h-16 items-center justify-between gap-4">
-        <a href="index.html" class="flex items-center gap-2.5 group">
-          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-600/30 transition-transform group-hover:scale-105">
-            <i data-lucide="paw-print" class="h-5 w-5"></i>
+        <a href="index.html" class="flex items-center gap-3 group">
+          <span class="relative grid h-10 w-10 place-items-center">
+            <span class="absolute inset-0 rounded-2xl bg-emerald-500/40 blur-lg opacity-60 group-hover:opacity-90 transition-opacity" aria-hidden="true"></span>
+            <img src="assets/logo.png" alt="Scottish Pet Center logo" class="relative h-10 w-10 rounded-2xl object-cover animate-breathe" />
           </span>
-          <span class="font-display text-lg font-extrabold leading-tight text-ink-900">
+          <span class="font-display text-lg font-bold leading-tight text-white">
             Scottish Pet Center
-            <span class="block text-[11px] font-sans font-medium text-slate-500">Kirkuk, Iraq</span>
+            <span class="block text-[11px] font-sans font-medium tracking-wide text-slate-400">Kirkuk, Iraq</span>
           </span>
         </a>
 
-        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-          <a href="index.html" class="text-brand-700 hover:text-brand-600 transition-colors" aria-current="page">Home</a>
-          <a href="support.html" class="hover:text-ink-900 transition-colors">Support</a>
-          <a href="privacy.html" class="hover:text-ink-900 transition-colors">Privacy Policy</a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="index.html" class="text-emerald-300 hover:text-white transition-colors" aria-current="page">Home</a>
+          <a href="support.html" class="hover:text-white transition-colors">Support</a>
+          <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
         </div>
 
         <div class="flex items-center gap-2">
-          <a href="tel:+9647754447129"
-             class="hidden sm:inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-100 transition-colors">
-            <i data-lucide="phone" class="h-4 w-4"></i>
-            <span class="hidden lg:inline">+964 775 444 7129</span>
-            <span class="lg:hidden">Call</span>
-          </a>
           <a href="https://wa.me/9647754447129" target="_blank" rel="noopener"
-             class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 hover:from-brand-500 hover:to-brand-600 transition-all hover:shadow-brand-500/40">
+             class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-emerald-500/30 hover:from-emerald-400 hover:to-emerald-500 hover:shadow-emerald-500/50 transition-all">
             <i data-lucide="message-circle" class="h-4 w-4"></i>
             <span>WhatsApp</span>
           </a>
@@ -114,118 +146,142 @@
 
   <!-- ============ HERO ============ -->
   <section class="relative overflow-hidden pt-16">
-    <div class="absolute inset-0 bg-gradient-to-br from-brand-50 via-slate-50 to-amber-50/60" aria-hidden="true"></div>
-    <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl" aria-hidden="true"></div>
-    <div class="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-amber-200/30 blur-3xl" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 lg:pt-36 pb-20">
+      <div class="grid items-center gap-14 lg:grid-cols-2">
 
-    <!-- floating pet-friendly elements -->
-    <div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-      <i data-lucide="paw-print" class="absolute left-[8%] top-[24%] h-8 w-8 text-brand-500/40 animate-float"></i>
-      <i data-lucide="bone" class="absolute right-[12%] top-[20%] h-9 w-9 text-amber-500/50 animate-float-slow" style="animation-delay: .6s"></i>
-      <i data-lucide="heart" class="absolute left-[16%] bottom-[18%] h-7 w-7 text-rose-400/50 animate-float" style="animation-delay: 1.2s"></i>
-      <i data-lucide="stethoscope" class="absolute right-[20%] bottom-[26%] h-8 w-8 text-sky-500/40 animate-float-slow" style="animation-delay: .3s"></i>
-      <i data-lucide="shopping-bag" class="absolute right-[6%] bottom-[40%] h-7 w-7 text-brand-600/40 animate-float" style="animation-delay: 1.8s"></i>
-      <i data-lucide="fish" class="absolute left-[28%] top-[16%] h-6 w-6 text-teal-500/40 animate-float-slow" style="animation-delay: 2.2s"></i>
-    </div>
+        <div class="text-center lg:text-left">
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-sm font-semibold text-emerald-300 animate-fade-up">
+            <span class="status-dot"></span>
+            Clinic Open · Ready to Help
+          </span>
 
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36">
-      <div class="mx-auto max-w-3xl text-center">
-        <span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/70 px-4 py-1.5 text-sm font-semibold text-brand-700 shadow-sm animate-fade-up">
-          <i data-lucide="map-pin" class="h-4 w-4"></i>
-          Kirkuk, Iraq
-        </span>
+          <h1 class="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white animate-fade-up" style="animation-delay: .1s">
+            Kirkuk's Premier
+            <span class="text-gradient">Pet Hub</span>
+          </h1>
 
-        <h1 class="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink-900 animate-fade-up" style="animation-delay: .1s">
-          Care for your pets,
-          <span class="bg-gradient-to-r from-brand-600 to-teal-500 bg-clip-text text-transparent">delivered with love</span>
-        </h1>
+          <p class="mt-6 max-w-xl mx-auto lg:mx-0 text-lg sm:text-xl text-slate-400 leading-relaxed animate-fade-up" style="animation-delay: .2s">
+            Premium pet supplies with <strong class="text-white font-semibold">Cash on Delivery</strong>,
+            expert veterinary clinic booking, and digital pet IDs — all in one beautifully crafted experience.
+          </p>
 
-        <p class="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed animate-fade-up" style="animation-delay: .2s">
-          Scottish Pet Center is your one-stop home for pet supplies, expert veterinary
-          appointments, and personalized health profiles — all right here in Kirkuk.
-        </p>
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 animate-fade-up" style="animation-delay: .3s">
+            <a href="https://wa.me/9647754447129" target="_blank" rel="noopener"
+               class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 px-7 py-3.5 text-base font-semibold text-white shadow-xl shadow-emerald-500/30 hover:from-emerald-400 hover:to-emerald-500 hover:-translate-y-0.5 transition-all">
+              <i data-lucide="message-circle" class="h-5 w-5"></i>
+              Chat on WhatsApp
+            </a>
+            <a href="tel:+9647754447129"
+               class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-base font-semibold text-white hover:border-emerald-400/40 hover:bg-white/10 hover:-translate-y-0.5 transition-all">
+              <i data-lucide="phone" class="h-5 w-5"></i>
+              +964 775 444 7129
+            </a>
+          </div>
 
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 animate-fade-up" style="animation-delay: .3s">
-          <a href="https://wa.me/9647754447129" target="_blank" rel="noopener"
-             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 px-7 py-3.5 text-base font-semibold text-white shadow-xl shadow-brand-600/30 hover:from-brand-500 hover:to-brand-600 hover:-translate-y-0.5 transition-all">
-            <i data-lucide="message-circle" class="h-5 w-5"></i>
-            Chat on WhatsApp
-          </a>
-          <a href="tel:+9647754447129"
-             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-base font-semibold text-ink-900 hover:border-brand-300 hover:bg-brand-50 hover:-translate-y-0.5 transition-all">
-            <i data-lucide="phone" class="h-5 w-5"></i>
-            Call +964 775 444 7129
-          </a>
+          <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 animate-fade-up" style="animation-delay: .4s">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-slate-300"><i data-lucide="banknote" class="h-4 w-4 text-emerald-400"></i> Cash on Delivery</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-slate-300"><i data-lucide="stethoscope" class="h-4 w-4 text-indigo-400"></i> Expert Veterinarians</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-slate-300"><i data-lucide="badge-check" class="h-4 w-4 text-amber-400"></i> Digital Pet IDs</span>
+          </div>
         </div>
 
-        <div class="mt-8 flex items-center justify-center gap-6 text-sm text-slate-500 animate-fade-up" style="animation-delay: .4s">
-          <span class="inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="h-4 w-4 text-brand-600"></i> Cash on Delivery</span>
-          <span class="inline-flex items-center gap-1.5"><i data-lucide="calendar-check" class="h-4 w-4 text-brand-600"></i> Easy Appointments</span>
-          <span class="inline-flex items-center gap-1.5"><i data-lucide="file-heart" class="h-4 w-4 text-brand-600"></i> Health Profiles</span>
+        <!-- Hero visual -->
+        <div class="relative flex justify-center lg:justify-end">
+          <div class="relative">
+            <span class="absolute -inset-10 rounded-full bg-gradient-to-tr from-emerald-500/30 via-indigo-500/20 to-amber-500/20 blur-3xl animate-breathe" aria-hidden="true"></span>
+            <img src="assets/logo.png" alt="Scottish Pet Center" class="relative h-56 w-56 sm:h-72 sm:w-72 lg:h-80 lg:w-80 rounded-[2.5rem] object-cover shadow-2xl shadow-black/60 animate-breathe" />
+
+            <div class="absolute -top-4 -left-4 sm:-left-8 glass rounded-2xl px-4 py-3 shadow-xl animate-float">
+              <i data-lucide="paw-print" class="h-6 w-6 text-emerald-400"></i>
+            </div>
+            <div class="absolute -bottom-4 -right-2 sm:-right-6 glass rounded-2xl px-4 py-3 shadow-xl animate-float-slow">
+              <i data-lucide="heart" class="h-6 w-6 text-rose-400"></i>
+            </div>
+            <div class="absolute top-1/2 -right-6 sm:-right-10 glass rounded-2xl px-4 py-3 shadow-xl animate-float" style="animation-delay: 1.2s">
+              <i data-lucide="bone" class="h-6 w-6 text-amber-400"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="glass rounded-3xl p-8 sm:p-10">
+      <div class="grid grid-cols-2 gap-8 md:grid-cols-4 text-center reveal">
+        <div>
+          <div class="font-display text-4xl sm:text-5xl font-extrabold text-white"><span class="counter" data-count="2500" data-suffix="+">0</span></div>
+          <p class="mt-2 text-sm text-slate-400">Happy Pets Cared For</p>
+        </div>
+        <div>
+          <div class="font-display text-4xl sm:text-5xl font-extrabold text-white"><span class="counter" data-count="120" data-suffix="+">0</span></div>
+          <p class="mt-2 text-sm text-slate-400">Premium Products</p>
+        </div>
+        <div>
+          <div class="font-display text-4xl sm:text-5xl font-extrabold text-white"><span class="counter" data-count="7" data-suffix="/7">0</span></div>
+          <p class="mt-2 text-sm text-slate-400">Clinic Support</p>
+        </div>
+        <div>
+          <div class="font-display text-4xl sm:text-5xl font-extrabold text-white"><span class="counter" data-count="100" data-suffix="%">0</span></div>
+          <p class="mt-2 text-sm text-slate-400">Cash on Delivery</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ FEATURES ============ -->
-  <section class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
     <div class="mx-auto max-w-2xl text-center reveal">
-      <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-900">Everything your pet needs</h2>
-      <p class="mt-4 text-lg text-slate-600">Three pillars of care, built around you and your best friend.</p>
+      <span class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">The Experience</span>
+      <h2 class="mt-4 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Everything your pet deserves</h2>
+      <p class="mt-4 text-lg text-slate-400">Three pillars of premium care, crafted for you and your best friend.</p>
     </div>
 
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
-      <!-- Feature 1 -->
-      <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
-        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 to-teal-500" aria-hidden="true"></span>
-        <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-700 group-hover:bg-brand-600 group-hover:text-white transition-colors">
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      <article class="glass-card tilt p-8 reveal">
+        <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/30">
           <i data-lucide="shopping-bag" class="h-7 w-7"></i>
         </span>
-        <h3 class="mt-6 font-display text-xl font-bold text-ink-900">Pet Supplies Store</h3>
-        <p class="mt-3 text-slate-600 leading-relaxed">Shop food, toys, and essentials with flexible <strong class="text-ink-900">Cash on Delivery</strong> — pay only when your order arrives at your door.</p>
+        <h3 class="mt-6 font-display text-xl font-bold text-white">Pet Shop · COD Delivery</h3>
+        <p class="mt-3 text-slate-400 leading-relaxed">Shop premium food, toys, and essentials. Pay cash on delivery — no prepayment, no hassle, right to your door in Kirkuk.</p>
       </article>
 
-      <!-- Feature 2 -->
-      <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal" style="transition-delay: .1s">
-        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 to-sky-500" aria-hidden="true"></span>
-        <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+      <article class="glass-card tilt p-8 reveal" style="transition-delay: .1s">
+        <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-indigo-400/15 text-indigo-300 ring-1 ring-indigo-400/30">
           <i data-lucide="stethoscope" class="h-7 w-7"></i>
         </span>
-        <h3 class="mt-6 font-display text-xl font-bold text-ink-900">Veterinary Appointments</h3>
-        <p class="mt-3 text-slate-600 leading-relaxed">Book, reschedule, or cancel in-clinic appointments in just a few taps — no phone queues, no hassle.</p>
+        <h3 class="mt-6 font-display text-xl font-bold text-white">Kirkuk Vet Clinic Booking</h3>
+        <p class="mt-3 text-slate-400 leading-relaxed">Book, reschedule, or cancel physical clinic appointments in a few taps. Expert veterinarians, zero phone queues.</p>
       </article>
 
-      <!-- Feature 3 -->
-      <article class="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal" style="transition-delay: .2s">
-        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 to-rose-400" aria-hidden="true"></span>
-        <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-colors">
-          <i data-lucide="file-heart" class="h-7 w-7"></i>
+      <article class="glass-card tilt p-8 reveal" style="transition-delay: .2s">
+        <span class="inline-grid h-14 w-14 place-items-center rounded-2xl bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/30">
+          <i data-lucide="badge-check" class="h-7 w-7"></i>
         </span>
-        <h3 class="mt-6 font-display text-xl font-bold text-ink-900">Pet Health Profiles</h3>
-        <p class="mt-3 text-slate-600 leading-relaxed">Keep vaccination records, weight history, and photos in one safe place for every member of your furry family.</p>
+        <h3 class="mt-6 font-display text-xl font-bold text-white">Digital Pet IDs</h3>
+        <p class="mt-3 text-slate-400 leading-relaxed">Keep vaccination records, weight history, and photos in a secure digital profile for every member of your furry family.</p>
       </article>
     </div>
   </section>
 
-  <!-- ============ CTA BAND ============ -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 to-brand-900 px-8 py-14 sm:px-14 text-center shadow-2xl reveal">
-      <div class="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" aria-hidden="true"></div>
-      <div class="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-teal-400/20 blur-2xl" aria-hidden="true"></div>
+  <!-- ============ CTA ============ -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <div class="relative overflow-hidden rounded-3xl glass p-10 sm:p-16 text-center reveal">
+      <div class="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" aria-hidden="true"></div>
+      <div class="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" aria-hidden="true"></div>
       <div class="relative">
-        <i data-lucide="paw-print" class="mx-auto h-10 w-10 text-white/80 animate-pulse-soft"></i>
-        <h2 class="mt-5 font-display text-3xl sm:text-4xl font-extrabold text-white">Ready to spoil your pet?</h2>
-        <p class="mt-4 text-lg text-brand-50/90">Reach out today and let us take care of the rest.</p>
+        <img src="assets/logo.png" alt="" class="mx-auto h-16 w-16 rounded-2xl object-cover animate-breathe" aria-hidden="true" />
+        <h2 class="mt-6 font-display text-3xl sm:text-4xl font-extrabold text-white">Ready to spoil your pet?</h2>
+        <p class="mt-4 text-lg text-slate-400">Reach out today — we'll take care of the rest.</p>
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a href="https://wa.me/9647754447129" target="_blank" rel="noopener"
-             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-brand-800 hover:bg-brand-50 hover:-translate-y-0.5 transition-all">
-            <i data-lucide="message-circle" class="h-5 w-5"></i>
-            WhatsApp Us
+             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 px-7 py-3.5 text-base font-semibold text-white shadow-xl shadow-emerald-500/30 hover:from-emerald-400 hover:to-emerald-500 hover:-translate-y-0.5 transition-all">
+            <i data-lucide="message-circle" class="h-5 w-5"></i> WhatsApp Us
           </a>
           <a href="support.html"
-             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-base font-semibold text-white hover:bg-white/10 transition-colors">
-            <i data-lucide="life-buoy" class="h-5 w-5"></i>
-            Visit Support
+             class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-base font-semibold text-white hover:bg-white/10 transition-colors">
+            <i data-lucide="life-buoy" class="h-5 w-5"></i> Visit Support
           </a>
         </div>
       </div>
@@ -233,38 +289,46 @@
   </section>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="border-t border-slate-200 bg-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+  <footer class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
       <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-        <a href="index.html" class="flex items-center gap-2.5">
-          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-600/30">
-            <i data-lucide="paw-print" class="h-5 w-5"></i>
-          </span>
-          <span class="font-display font-extrabold text-ink-900">Scottish Pet Center</span>
+        <a href="index.html" class="flex items-center gap-3">
+          <img src="assets/logo.png" alt="Scottish Pet Center logo" class="h-10 w-10 rounded-xl object-cover" />
+          <span class="font-display font-bold text-white">Scottish Pet Center</span>
         </a>
-
-        <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-600" aria-label="Footer">
-          <a href="index.html" class="hover:text-brand-700 transition-colors">Home</a>
-          <a href="support.html" class="hover:text-brand-700 transition-colors">Support</a>
-          <a href="privacy.html" class="hover:text-brand-700 transition-colors">Privacy Policy</a>
-          <a href="https://wa.me/9647754447129" target="_blank" rel="noopener" class="hover:text-brand-700 transition-colors">WhatsApp</a>
+        <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-slate-400" aria-label="Footer">
+          <a href="index.html" class="hover:text-emerald-300 transition-colors">Home</a>
+          <a href="support.html" class="hover:text-emerald-300 transition-colors">Support</a>
+          <a href="privacy.html" class="hover:text-emerald-300 transition-colors">Privacy Policy</a>
+          <a href="https://wa.me/9647754447129" target="_blank" rel="noopener" class="hover:text-emerald-300 transition-colors">WhatsApp</a>
         </nav>
       </div>
 
-      <div class="mt-10 flex flex-col items-center gap-3 border-t border-slate-100 pt-8 text-center">
-        <p class="text-sm text-slate-500">
-          Crafted with <i data-lucide="heart" class="inline h-4 w-4 text-rose-500 -mt-0.5"></i> passion by
-          <a href="mailto:studiolincolns@gmail.com" class="font-semibold text-brand-700 hover:text-brand-600 transition-colors">LincolnsTech</a>
-        </p>
-        <p class="text-xs text-slate-400">© <span id="year"></span> Scottish Pet Center · Kirkuk, Iraq</p>
+      <div class="mt-12 flex flex-col items-center gap-4 border-t border-white/5 pt-10 text-center">
+        <a href="mailto:studiolincolns@gmail.com" class="badge-glow inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2 text-sm font-semibold text-white hover:bg-white/10 transition-colors">
+          <i data-lucide="sparkles" class="h-4 w-4 text-emerald-300"></i>
+          Crafted with passion by LincolnsTech
+        </a>
+        <p class="text-xs text-slate-500">© <span id="year"></span> Scottish Pet Center · Kirkuk, Iraq</p>
       </div>
     </div>
   </footer>
+
+  <!-- ============ FLOATING ACTION ============ -->
+  <div class="fab">
+    <a href="tel:+9647754447129" class="fab-ring inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/10 border border-white/15 text-white backdrop-blur-xl hover:bg-white/20 transition-colors" aria-label="Call +964 775 444 7129">
+      <i data-lucide="phone" class="h-5 w-5"></i>
+    </a>
+    <a href="https://wa.me/9647754447129" target="_blank" rel="noopener" class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-xl shadow-emerald-500/40 hover:scale-105 transition-transform" aria-label="Chat on WhatsApp">
+      <i data-lucide="message-circle" class="h-6 w-6"></i>
+    </a>
+  </div>
 
   <script>
     lucide.createIcons();
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    /* Reveal on scroll */
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -274,6 +338,59 @@
       });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* Animated counters */
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        counterObserver.unobserve(el);
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1800;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.counter').forEach((el) => counterObserver.observe(el));
+
+    /* Tilt effect on glass cards */
+    document.querySelectorAll('.tilt').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translateY(-6px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    /* Ambient floating particles */
+    const particles = document.getElementById('particles');
+    const colors = ['rgba(16,185,129,', 'rgba(99,102,241,', 'rgba(245,158,11,', 'rgba(148,163,184,'];
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('span');
+      const size = 3 + Math.random() * 6;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.background = color + (0.25 + Math.random() * 0.4) + ')';
+      p.style.setProperty('--o', 0.25 + Math.random() * 0.5);
+      p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      p.style.animationDuration = 12 + Math.random() * 20 + 's';
+      p.style.animationDelay = Math.random() * 12 + 's';
+      particles.appendChild(p);
+    }
   </script>
 </body>
 </html>
